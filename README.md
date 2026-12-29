@@ -2,6 +2,8 @@
 
 NC Plus One manages events, venues, users, and RSVPs. The repository is organized into a FastAPI backend and a React frontend.
 
+![Explore events page, running locally with the sample data](docs/events-page.png)
+
 ## Backend setup
 
 From the repository root:
