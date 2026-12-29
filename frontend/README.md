@@ -1,32 +1,40 @@
-# React + TypeScript + Vite
+# NC Plus One frontend
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+The web app for NC Plus One, built with React, TypeScript and Vite.
 
-Currently, two official plugins are available:
+## What you can do
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- Browse events and open an event's details
+- Sign up and log in
+- RSVP to an event or cancel your RSVP
+- See your events on the "My events" page (needs a login)
 
-## React Compiler
+## Running it
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+You need Node 20.19+ or 22.12+, and the backend running (see the [main README](../README.md)).
 
-## Expanding the Oxlint configuration
-
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `oxlint-tsgolint` and editing `.oxlintrc.json`:
-
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+```sh
+cd frontend
+npm install
+cp .env.example .env.local
+npm run dev
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+`VITE_API_BASE_URL` in `.env.local` points the app at the API. The default is `http://localhost:8000`.
+
+## Scripts
+
+| Command | What it does |
+| --- | --- |
+| `npm run dev` | Start the dev server |
+| `npm run build` | Type-check and build for production |
+| `npm run lint` | Lint with Oxlint |
+| `npm run preview` | Serve the production build locally |
+
+## Layout
+
+- `src/pages` - one component per route
+- `src/components` - shared UI such as event cards and the header
+- `src/api` - requests to the backend
+- `src/auth` - login state, token storage and protected routes
+- `src/hooks` - data loading hooks
